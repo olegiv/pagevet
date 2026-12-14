@@ -680,8 +680,8 @@ func statusSection(c verdict.Counts) string {
 	var b strings.Builder
 	b.WriteString("http status breakdown\n")
 	for i, p := range pairs {
-		switch {
-		case i%statusBreakdownPerLine == 0:
+		switch i % statusBreakdownPerLine {
+		case 0:
 			b.WriteString("  ")
 		default:
 			b.WriteString("    ")

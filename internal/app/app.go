@@ -158,7 +158,7 @@ func run(ctx context.Context, cfg Config, newLoader newBrowser, stdout, stderr i
 		return ExitInternal
 	}
 
-	var progress io.Writer = io.Discard
+	var progress = io.Discard
 	if !cfg.Quiet {
 		progress = stderr
 	}
