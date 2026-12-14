@@ -134,8 +134,8 @@ func runBinary(ctx context.Context, t *testing.T, bin string, args ...string) (c
 	cmd.Stderr = &errOut
 
 	err := cmd.Run()
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		return 0, out.String(), errOut.String()
 	default:
 		var exitErr *exec.ExitError

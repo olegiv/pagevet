@@ -232,9 +232,8 @@ silently; with an env var they always type-check and only the body skips.
 That is why almost everything can be tested without a browser: the pool, the classifier, the reporter and
 the exit-code logic all run against a fake `PageLoader`.
 
-`.golangci.yml` uses the **v1 config schema** for golangci-lint v1.64.8. Do not migrate it to v2 syntax
-without bumping the binary — v1 silently rejects the v2 keys, which would leave the project effectively
-unlinted.
+`.golangci.yml` uses the **v2 config schema** and needs golangci-lint **2.11.4 or newer**. A v1 binary
+rejects the v2 keys and cannot read Go 1.27 packages, so `make lint` checks the major version first.
 
 ## Known limitations
 

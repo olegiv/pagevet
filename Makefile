@@ -74,8 +74,13 @@ test-e2e:
 	    -coverprofile=coverage.e2e.out -count=1 -timeout=10m -parallel=4
 	@go tool cover -func=coverage.e2e.out | tail -1
 
-## lint: golangci-lint v1 (see the header note in .golangci.yml)
+## lint: golangci-lint v2.11.4 or newer (see the header note in .golangci.yml)
 lint:
+	@major=$$(golangci-lint --version 2>/dev/null | sed -n 's/.*has version v\{0,1\}\([0-9][0-9]*\)\..*/\1/p'); \
+	if [ -z "$$major" ] || [ "$$major" -lt 2 ]; then \
+		echo "make lint: needs golangci-lint v2.11.4 or newer; found: $$(golangci-lint --version 2>&1 | head -1)" >&2; \
+		exit 1; \
+	fi
 	golangci-lint run ./...
 
 ## sec: standalone gosec; authoritative over the older copy bundled in golangci-lint
